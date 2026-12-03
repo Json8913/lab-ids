@@ -1,0 +1,6 @@
+# Compose override for the official Wazuh Docker single-node stack, v4.14.7.
+# Run this from .wazuh-stack/single-node with -f docker-compose.yml -f docker-compose.lab.yml.
+services:
+  wazuh.manager:
+    volumes:
+      - ${LAB_INPUT_DIR:?Set LAB_INPUT_DIR to the absolute lab-data path}:/lab-input:ro

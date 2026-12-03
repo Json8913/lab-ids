@@ -1,0 +1,5 @@
+/.wazuh-stack/
+/lab-data/
+/*.pcap
+/*.log
+/*.jsonl

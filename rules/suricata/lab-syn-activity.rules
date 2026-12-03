@@ -1,0 +1,4 @@
+# Defensive local lab detection. Approximation of Lab IDS, NOT distinct-port correlation.
+# Tracks three SYN packets for the same source/destination host pair within 60 seconds.
+# MITRE ATT&CK T1046 is contextual, not a verdict of adversary activity.
+alert tcp any any -> $HOME_NET any (msg:"LAB Possible SYN activity to one destination - review T1046 hypothesis"; flow:stateless; flags:S,CE; detection_filter:track by_both,count 3,seconds 60; reference:url,attack.mitre.org/techniques/T1046/; classtype:attempted-recon; sid:1000401; rev:1;)

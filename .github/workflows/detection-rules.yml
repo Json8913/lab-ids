@@ -1,0 +1,57 @@
+name: Detection rule checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-detection-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install local validation dependencies
+        run: python -m pip install "pytest>=8,<10" "PyYAML>=6,<7"
+      - name: Check Python syntax
+        run: python -m py_compile scripts/normalize_alerts.py tests/test_normalize_alerts.py
+      - name: Run offline normalizer tests
+        run: python -m pytest -q tests/test_normalize_alerts.py
+      - name: Parse Sigma YAML and check required fields
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+          for path in sorted(Path("rules/sigma").glob("*.yml")):
+              rule = yaml.safe_load(path.read_text(encoding="utf-8"))
+              assert isinstance(rule, dict)
+              for key in ("title", "id", "logsource", "detection", "level"):
+                  assert key in rule, (path, key)
+              assert "condition" in rule["detection"]
+              print(f"Parsed: {path}")
+          PY
+      - name: Check Suricata rule identifiers
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          sids = []
+          for path in sorted(Path("rules/suricata").glob("*.rules")):
+              rules = [line for line in path.read_text().splitlines() if line.startswith("alert ")]
+              assert rules, path
+              for rule in rules:
+                  match = re.search(r"\bsid:(\d+);", rule)
+                  assert match, path
+                  sids.append(match.group(1))
+              print(f"Checked rule IDs: {path}")
+          assert len(sids) == len(set(sids)), "Duplicate Suricata SID"
+          PY

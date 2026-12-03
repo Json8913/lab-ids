@@ -1,0 +1,11 @@
+<!-- Append the following complete block to Wazuh manager's existing ossec.conf. -->
+<ossec_config>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/lab-input/lab-ids.jsonl</location>
+  </localfile>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/lab-input/tiny-honeypot.jsonl</location>
+  </localfile>
+</ossec_config>

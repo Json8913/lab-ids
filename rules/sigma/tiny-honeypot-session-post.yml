@@ -1,0 +1,22 @@
+title: Tiny Honeypot Session Endpoint POST Observed
+id: 75b2ed47-e68f-492f-88f1-a8e72e925682
+status: experimental
+description: >
+  Identifies a POST to the fictional /session path from the tiny-honeypot
+  JSONL event stream. This is informational decoy activity, not evidence
+  of credential stuffing, brute force, or a confirmed attacker.
+author: Jason Santos Ritchie
+date: 2026-12-04
+logsource:
+  category: application
+  product: tiny_honeypot
+detection:
+  selection:
+    event: http_request
+    method: POST
+    path: /session
+  condition: selection
+falsepositives:
+  - Local demonstration requests
+  - Authorized test automation
+level: informational

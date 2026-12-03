@@ -1,0 +1,35 @@
+{
+  "name": "Local Security Events",
+  "index_pattern": "wazuh-alerts-*",
+  "status": "dashboard blueprint for manual Wazuh Dashboard creation; NOT an importable saved object",
+  "global_filter": "rule.id:(100601 or 100602 or 100603)",
+  "panels": [
+    {
+      "title": "Lab IDS SYN findings over time",
+      "type": "date_histogram",
+      "filter": "rule.id:100601",
+      "x": "timestamp",
+      "metric": "count"
+    },
+    {
+      "title": "Honeypot events by method and path",
+      "type": "data_table",
+      "filter": "rule.id:(100602 or 100603)",
+      "buckets": ["data.method", "data.path"],
+      "metric": "count"
+    },
+    {
+      "title": "Findings by rule",
+      "type": "horizontal_bar",
+      "filter": "rule.id:(100601 or 100602 or 100603)",
+      "buckets": ["rule.description"],
+      "metric": "count"
+    },
+    {
+      "title": "Recent lab detections",
+      "type": "saved_search",
+      "filter": "rule.id:(100601 or 100602 or 100603)",
+      "columns": ["timestamp", "rule.id", "rule.level", "rule.description", "data.source_ip", "data.destination_ip", "data.path"]
+    }
+  ]
+}

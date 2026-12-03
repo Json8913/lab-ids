@@ -1,0 +1,26 @@
+title: Lab IDS Possible SYN Port Discovery From Normalized Findings
+id: 479b2a47-bbe6-45c8-98dc-86813db4f2bd
+status: experimental
+description: >
+  Matches normalized findings from this repository's offline SYN-port detector.
+  Requires scripts/normalize_alerts.py or an equivalent field-preserving pipeline.
+  This rule does not aggregate raw network logs itself.
+references:
+  - https://attack.mitre.org/techniques/T1046/
+author: Jason Santos Ritchie
+date: 2026-12-04
+tags:
+  - attack.discovery
+  - attack.t1046
+logsource:
+  category: application
+  product: lab_ids
+detection:
+  selection:
+    event: possible_syn_scan
+    unique_destination_ports|gte: 3
+  condition: selection
+falsepositives:
+  - Authorized security scans and network inventory activities
+  - Legitimate health checks or application connection attempts
+level: low

@@ -1,0 +1,3 @@
+# Informational decoy request observation. No ATT&CK technique inferred from a single POST.
+# Intended for an isolated lab where the fictional decoy uses HTTP port 8080.
+alert http any any -> $HOME_NET 8080 (msg:"LAB Decoy session POST observed"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/session"; classtype:policy-violation; sid:1000402; rev:1;)
