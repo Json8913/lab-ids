@@ -18,8 +18,8 @@ Run `python3 gui.py` to open a capture in the desktop app.
 
 See the [triage checklist](docs/triage-playbook.md) and [detection rules](docs/detection-rules.md) for follow-up analysis.
 
-## What I'd improve
+## What the detector counts
 
-Add time windows and test how the threshold behaves with more varied traffic.
+The threshold applies to the whole capture. Repeated SYNs to one port count once. Connections spread over a long capture can still trigger a finding, so check the timestamps before deciding whether it looks like a scan. The case study below shows how to check the sample in Wireshark.
 
 [Case study](docs/case-study/incident-report.md) · [Wazuh lab setup](siem/wazuh/README.md)
