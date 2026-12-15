@@ -1,5 +1,7 @@
 # Lab IDS
 
+[![Tests](https://github.com/Json8913/lab-ids/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Json8913/lab-ids/actions/workflows/checks.yml) [![Detection rules](https://github.com/Json8913/lab-ids/actions/workflows/detection-rules.yml/badge.svg?branch=main)](https://github.com/Json8913/lab-ids/actions/workflows/detection-rules.yml) [![SIEM lab](https://github.com/Json8913/lab-ids/actions/workflows/wazuh-lab-static.yml/badge.svg?branch=main)](https://github.com/Json8913/lab-ids/actions/workflows/wazuh-lab-static.yml)
+
 I built this Python tool to flag possible TCP SYN scans in saved packet captures. It counts unique destination ports for each source and destination pair. Use captures you have permission to inspect.
 
 ## Run it
